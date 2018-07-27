@@ -19,7 +19,18 @@ In order to add support for `DNS challenges (dns-01)`, `Dynamic DNS` require pro
 
 The token received in the create domain txt record call should be passed as a bearer token in all subsequent calls to update and delete. The implementation of the DNS service should leverage something like CoreDNS or PowerDNS.
 
-Because `Dynamic DNS` uses `ETCD` to store `A/AAAA` records, so there's a problem creating `TXT Record` for an existing domain.
+Because `Dynamic DNS` uses `ETCD` to store `A/AAAA` records, so there's a problem creating `TXT Record` for an existing domain. For example:
+```
+# one domain A/AAAA record is stored on etcd
+$ etcdctl set /rdns/cloud/rancher/lb/zhibo/x1 '{"host":"1.1.1.1"}'
+{"host":"1.1.1.1"}
+
+# then store the _acme-challenge.x1.zhibo.lb.rancher.cloud txt record on etcd
+$ etcdctl set /rdns/cloud/rancher/lb/zhibo/x1/_acme-challenge '{"text":"xxxxxxx"}'
+Error:  104: Not a directory (/rdns/cloud/rancher/lb/zhibo/x1) [18]
+```
+In order to solve this problem, we need to change the source code of CoreDNS. The general idea is as follows:
+
 
 
 
