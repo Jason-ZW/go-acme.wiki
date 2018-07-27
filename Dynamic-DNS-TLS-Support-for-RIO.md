@@ -30,9 +30,16 @@ $ etcdctl set /rdns/cloud/rancher/lb/zhibo/x1/_acme-challenge '{"text":"xxxxxxx"
 Error:  104: Not a directory (/rdns/cloud/rancher/lb/zhibo/x1) [18]
 ```
 In order to solve this problem, we need to change the source code of CoreDNS. The general idea is as follows:
-`/rdns/cloud/rancher/lb/zhibo/x1/_acme-challenge` --> `/rdns/_txt/cloud/rancher/lb/zhibo/x1/_acme-challenge`.
+`/rdns/cloud/rancher/lb/zhibo/x1/_acme-challenge ----> /rdns/_txt/cloud/rancher/lb/zhibo/x1/_acme-challenge`.
 
 ## ACME Implementation
+
+## Reference Docs
+- [Golang crypto acme client](https://godoc.org/golang.org/x/crypto/acme)
+- [Ietf acme protocol](https://tools.ietf.org/html/draft-ietf-acme-acme-01)
+- [Let's encrypt rate-limits](https://letsencrypt.org/docs/rate-limits/)
+
+
 
 
 
