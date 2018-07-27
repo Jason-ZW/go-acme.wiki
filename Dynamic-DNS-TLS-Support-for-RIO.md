@@ -4,10 +4,10 @@ So `Dynamic DNS` & `RIO` need additional support for the `Let's Encrypt`.
 
 ## Features To Be Added
 - `Dynamic DNS` need support for `DNS challenges (dns-01)`.
-- `RIO` need support `ACME protocal` to communicate with `Let's Encrypt` server.
+- `RIO` need support `ACME protocol` to communicate with `Let's Encrypt` server.
 
 ## Dynamic DNS’s Design
-In order to add support for `DNS challenges (dns-01)`, `Dynamic DNS` require provising an DNS TXT Record at a given path on your domain, such like (_acme-challenge.&lt;domain&gt;). The TXT Record also need to be manage through `Dynamic DNS API` such like (get, create, update, delete, renew).
+In order to add support for `DNS challenges (dns-01)`, `Dynamic DNS` require providing a DNS TXT Record at a given path on your domain, such like (_acme-challenge.&lt;domain&gt;). The TXT Record also need to be managed through `Dynamic DNS API` such like (get, create, update, delete, renew).
 
 |   Operation   |    URL     | Method/JSON Payload |
 | ------------- |  --------  | ------------------- |
@@ -41,17 +41,20 @@ The following steps need to be implemented:
 - Requesting challenges
   - After registered account next step is challenge domain, this because Let's encrypt requires you to specify a valid domain. We use DNS challenge (dns-01) and Dynamic DNS complete the challenge.
 - Creating a certificate request
-  - The request contains necessary information such like which domain we want to issue certificate.
+  - The request contains necessary information such like which domain we want to issue the certificate.
 - Requesting a certificate
   - Request to Let's Encrypt server, the server will response certificates.
 - Fetch a certificate
-  - Request to Let's Encrypt server with given cert url, the server will returns the specified certificate.
+  - Request to Let's Encrypt server with given cert URL, the server will return the specified certificate.
 - Renew a certificate
-  - By default, the server will generate a 90 days certificate for us, and it is officially recommended to renew it within 60 days, so we also need add the renew function.
+  - By default, the server will generate a 90 days certificate for us, and it is officially recommended to renew it within 60 days, so we also need to add the renew function.
 - Revoke authorization
-  - After issue certificates from Let's Encrypt server, we need revoke authorization.
+  - After issue certificates from Let's Encrypt server, we need to revoke the authorization.
 - Revoke certificate
   - We also need to provide revoke certificate function for some special scenarios
+
+## Reference Diagram
+
 
 ## Reference Docs
 - [Golang crypto acme client](https://godoc.org/golang.org/x/crypto/acme)
