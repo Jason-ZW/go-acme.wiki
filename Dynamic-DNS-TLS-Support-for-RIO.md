@@ -37,15 +37,21 @@ In order to solve this problem, we need to change the source code of CoreDNS. Th
 ## Automated Certificate
 The following steps need to be implemented:
 - Registration
-  - To communicate with the Let's encrypt CA's acme server, the client must be registered with a private/public key pair(Account).
+  - To communicate with the Let's Encrypt CA's acme server, the client must be registered with a private/public key pair(Account).
 - Requesting challenges
-  - After registered account next step is challenge domain, this because Let's encrypt requires you to specify valid domain. We use dns challenge (dns-01) and Dynamic DNS complete the challenge.
+  - After registered account next step is challenge domain, this because Let's encrypt requires you to specify a valid domain. We use DNS challenge (dns-01) and Dynamic DNS complete the challenge.
 - Creating a certificate request
+  - The request contains necessary information such like which domain we want to issue certificate.
 - Requesting a certificate
+  - Request to Let's Encrypt server, the server will response certificates.
 - Fetch a certificate
+  - Request to Let's Encrypt server with given cert url, the server will returns the specified certificate.
 - Renew a certificate
-- Revoke authorize
+  - By default, the server will generate a 90 days certificate for us, and it is officially recommended to renew it within 60 days, so we also need add the renew function.
+- Revoke authorization
+  - After issue certificates from Let's Encrypt server, we need revoke authorization.
 - Revoke certificate
+  - We also need to provide revoke certificate function for some special scenarios
 
 ## Reference Docs
 - [Golang crypto acme client](https://godoc.org/golang.org/x/crypto/acme)
