@@ -36,7 +36,7 @@ In order to solve this problem, we need to change the source code of CoreDNS. Th
 
 ## Automated Certificate
 The following steps need to be implemented:
-- Registration
+- Register account
   - To communicate with the Let's Encrypt CA's acme server, the client must be registered with a private/public key pair(Account).
 - Requesting challenges
   - After registered account next step is challenge domain, this because Let's encrypt requires you to specify a valid domain. We use DNS challenge (dns-01) and Dynamic DNS complete the challenge.
@@ -53,17 +53,7 @@ The following steps need to be implemented:
 - Revoke certificate
   - We also need to provide revoke certificate function for some special scenarios
 
-## Reference Diagram
-
-
 ## Reference Docs
 - [Golang crypto acme client](https://godoc.org/golang.org/x/crypto/acme)
 - [IETF acme protocol](https://tools.ietf.org/html/draft-ietf-acme-acme-01)
 - [Let's encrypt rate-limits](https://letsencrypt.org/docs/rate-limits/)
-
-
-
-
-
-
-
