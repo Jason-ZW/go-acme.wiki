@@ -34,7 +34,7 @@ In order to solve this problem, we need to change the source code of CoreDNS. Th
 /rdns/cloud/rancher/lb/zhibo/x1/_acme-challenge ----> /rdns/_txt/cloud/rancher/lb/zhibo/x1/_acme-challenge
 ```
 
-## Automated certificate
+## Automated Certificate
 The following steps need to be implemented:
 - Registration
 - Requesting challenges
