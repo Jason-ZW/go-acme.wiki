@@ -19,6 +19,8 @@ In order to add support for `DNS challenges (dns-01)`, `Dynamic DNS` require pro
 
 The token received in the create domain txt record call should be passed as a bearer token in all subsequent calls to update and delete. The implementation of the DNS service should leverage something like CoreDNS or PowerDNS.
 
+Because `Dynamic DNS` uses `ETCD` to store `A/AAAA` records, so there's a problem creating `TXT Record` for an existing domain.
+
 
 
 
