@@ -1,4 +1,4 @@
-# TLS Support RIO
+# RIO Support TLS
 To enable TLS support on your ingress, you need to get a certificate (a type of file) from a Certificate Authority (CA). `Let's Encrypt` is a CA which using `ACME protocol` to control the Domain Certificates.
 So `Dynamic DNS` & `RIO` need additional support for the `Let's Encrypt`.
 
