@@ -47,7 +47,7 @@ The following steps need to be implemented:
 
 ## Reference Docs
 - [Golang crypto acme client](https://godoc.org/golang.org/x/crypto/acme)
-- [Ietf acme protocol](https://tools.ietf.org/html/draft-ietf-acme-acme-01)
+- [IETF acme protocol](https://tools.ietf.org/html/draft-ietf-acme-acme-01)
 - [Let's encrypt rate-limits](https://letsencrypt.org/docs/rate-limits/)
 
 
