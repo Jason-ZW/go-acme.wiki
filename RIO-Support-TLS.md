@@ -7,7 +7,17 @@ So `Dynamic DNS` & `RIO` need additional support for the `Let's Encrypt`.
 - `RIO` need support `ACME protocal` to communicate with `Let's Encrypt` server.
 
 ## Dynamic DNS’s Design
-In order to add support for `DNS challenges (dns-01)`, `Dynamic DNS` require provising an DNS TXT record at a given path on your domain, such like (_acme-challenge.<domain>). The TXT record also need to be manage through `Dynamic DNS API` such like (get, create, renew, delete).
+In order to add support for `DNS challenges (dns-01)`, `Dynamic DNS` require provising an DNS TXT Record at a given path on your domain, such like (_acme-challenge.&lt;domain&gt;). The TXT Record also need to be manage through `Dynamic DNS API` such like (get, create, update, delete, renew).
+
+|   Operation   |    URL     | Method/JSON Payload |
+| ------------- |  --------  | ------------------- |
+| Create Domain TXT Record | /v1/domain/txt |POST <br> <br> Payload: {fqdn:"_acme-challenge.aa.lb.rancher.cloud", "text": "xxxxxxxxxxxxxxx"} <br> <br> Returns: {"status":200,"msg":"", "token": "abcfdssadasd", "data":{"fqdn":"_acme-challenge.aa.lb.rancher.cloud","text":"xxxxxxxxxxxxxxx","expiration":"2018-04-29T10:08:12.906557355Z"}}                 |
+| Get Domain TXT Record    | /v1/domain/&lt;FQDN&gt;/txt | GET <br> <br> Returns: {"status":200,"msg":"","data":{"fqdn":"_acme-challenge.aa.lb.rancher.cloud","text":"xxxxxxxxxxxxxxx","expiration":"2018-04-29T09:46:18.078663181Z"}}|
+| Renew Domain TXT Record | /v1/domain/&lt;FQDN&gt;/txt/renew | PUT <br> <br>[Header] Token: Bearer XXX <br> <br> Returns:  {"status":200,"msg":"","data":{"fqdn":"_acme-challenge.aa.lb.rancher.cloud","text":"xxxxxxxxxxxxxxx","expiration":"2018-05-29T09:46:18.078663181Z"} |
+| Update Domain TXT Record | /v1/domain/&lt;FQDN&gt;/txt | PUT <br> <br>[Header] Token: Bearer XXX <br> <br> Payload: {"text": "xxxxxxxxxxxxxxx"} <br> <br> Returns {"status":200,"msg":"","data":{"fqdn":"_acme-challenge.aa.lb.rancher.cloud","text":"xxxxxxxxxxxxxxx","expiration":"2018-04-30T01:03:40.870506511Z"}} |
+| Delete Domain TXT Record | /v1/domain/&lt;FQDN&gt;/txt |DELETE <br> <br>[Header] Token: Bearer XXX|
+
+The token received in the create domain txt record call should be passed as a bearer token in all subsequent calls to update and delete. The implementation of the DNS service should leverage something like CoreDNS or PowerDNS.
 
 
 
