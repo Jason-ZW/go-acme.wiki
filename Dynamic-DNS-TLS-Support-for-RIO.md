@@ -37,7 +37,9 @@ In order to solve this problem, we need to change the source code of CoreDNS. Th
 ## Automated Certificate
 The following steps need to be implemented:
 - Registration
+  - To communicate with the Let's encrypt CA's acme server, the client must be registered with a private/public key pair(Account).
 - Requesting challenges
+  - After registered account next step is challenge domain, this because Let's encrypt requires you to specify valid domain. We use dns challenge (dns-01) and Dynamic DNS complete the challenge.
 - Creating a certificate request
 - Requesting a certificate
 - Fetch a certificate
