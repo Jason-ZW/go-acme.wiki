@@ -35,6 +35,15 @@ In order to solve this problem, we need to change the source code of CoreDNS. Th
 ```
 
 ## ACME Implementation
+The following steps need to be implemented:
+- Registration
+- Requesting challenges
+- Creating a certificate request
+- Requesting a certificate
+- Fetch a certificate
+- Renew a certificate
+- Revoke authorize
+- Revoke certificate
 
 ## Reference Docs
 - [Golang crypto acme client](https://godoc.org/golang.org/x/crypto/acme)
