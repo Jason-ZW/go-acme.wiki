@@ -38,7 +38,7 @@ In order to solve this problem, we need to change the source code of CoreDNS. Th
 The following steps need to be implemented:
 - Register account
   - To communicate with the Let's Encrypt CA's acme server, the client must be registered with a private/public key pair(Account).
-- Requesting challenges
+- Authorization & Requesting challenges
   - After registered account next step is challenge domain, this because Let's encrypt requires you to specify a valid domain. We use DNS challenge (dns-01) and Dynamic DNS complete the challenge.
 - Creating a certificate request
   - The request contains necessary information such like which domain we want to issue the certificate.
@@ -49,7 +49,7 @@ The following steps need to be implemented:
 - Renew a certificate
   - By default, the server will generate a 90 days certificate for us, and it is officially recommended to renew it within 60 days, so we also need to add the renew function.
 - Revoke authorization
-  - After issue certificates from Let's Encrypt server, we need to revoke the authorization.
+  - After issue certificates from Let's Encrypt server, we need to revoke the authorization. After revoking the authorization, we need Re-Authorization and Re-Challenges when you want to issue certificates again.
 - Revoke certificate
   - We also need to provide revoke certificate function for some special scenarios
 
