@@ -2,7 +2,7 @@
 To enable TLS support on Dynamic DNS for RIO, we need to get a certificate (a type of file) from a Certificate Authority (CA). `Let's Encrypt` is a CA which using `ACME protocol` to control the Domain Certificates.
 So `Dynamic DNS` & `RIO` need additional support for the `Let's Encrypt`.
 
-## Features to be added
+## Features To Be Added
 - `Dynamic DNS` need support for `DNS challenges (dns-01)`.
 - `RIO` need support `ACME protocal` to communicate with `Let's Encrypt` server.
 
@@ -34,7 +34,7 @@ In order to solve this problem, we need to change the source code of CoreDNS. Th
 /rdns/cloud/rancher/lb/zhibo/x1/_acme-challenge ----> /rdns/_txt/cloud/rancher/lb/zhibo/x1/_acme-challenge
 ```
 
-## ACME Implementation
+## Automated certificate
 The following steps need to be implemented:
 - Registration
 - Requesting challenges
