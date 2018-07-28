@@ -57,11 +57,9 @@ Let's Encrypt ACME v2 Directory `https://acme-v02.api.letsencrypt.org/directory`
 }
 ```
 
-### Issue Certificates Steps
-Coming soon... 
+### Applying For Certificate Issuance Steps
 
 ### Renew Certificates Steps
-Coming soon... 
 
 ## Reference Docs
 - [Golang crypto acme client](https://godoc.org/golang.org/x/crypto/acme)
