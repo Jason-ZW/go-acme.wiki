@@ -28,7 +28,7 @@ $ etcdctl set /rdns/cloud/rancher/lb/zhibo/x1 '{"host":"1.1.1.1"}'
 $ etcdctl set /rdns/cloud/rancher/lb/zhibo/x1/_acme-challenge '{"text":"xxxxxxx"}'
 Error:  104: Not a directory (/rdns/cloud/rancher/lb/zhibo/x1) [18]
 ```
-In order to solve this problem, we need to change the source code of CoreDNS. For the DNS challenge request, we will convert the domain name into another format to avoid the above problem. such as:
+In order to solve this problem, we need to change the source code of CoreDNS. For the DNS challenge request, we will convert the domain name into another format to avoid the above problem. Such as:
 ```
 /rdns/cloud/rancher/lb/zhibo/x1/_acme-challenge ----> /rdns/_txt/cloud/rancher/lb/zhibo/x1/_acme-challenge
 ```
