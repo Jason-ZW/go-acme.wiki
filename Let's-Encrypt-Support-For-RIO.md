@@ -37,6 +37,26 @@ In order to solve this problem, we need to change the source code of CoreDNS. Fo
 We prefer to use the ACME `v2` protocol because the `v2` protocol adds support for wildcard certificates.
 `https://godoc.org/golang.org/x/crypto/acme` support for the ACME `v2` protocol is on processing, so we need to use `HTTP-Request` instead.
 
+Let's Encrypt ACME v2 Directory `https://acme-v02.api.letsencrypt.org/directory`:
+
+```
+{
+  "BYeI4faI-sY": "https://community.letsencrypt.org/t/adding-random-entries-to-the-directory/33417",
+  "keyChange": "https://acme-v02.api.letsencrypt.org/acme/key-change",
+  "meta": {
+    "caaIdentities": [
+      "letsencrypt.org"
+    ],
+    "termsOfService": "https://letsencrypt.org/documents/LE-SA-v1.2-November-15-2017.pdf",
+    "website": "https://letsencrypt.org"
+  },
+  "newAccount": "https://acme-v02.api.letsencrypt.org/acme/new-acct",
+  "newNonce": "https://acme-v02.api.letsencrypt.org/acme/new-nonce",
+  "newOrder": "https://acme-v02.api.letsencrypt.org/acme/new-order",
+  "revokeCert": "https://acme-v02.api.letsencrypt.org/acme/revoke-cert"
+}
+```
+
 ### Issue Certificates Steps
 Coming soon... 
 
