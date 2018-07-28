@@ -1,4 +1,4 @@
-# LetsEncrypt support for RIO
+# Let's Encrypt Support For RIO
 RIO uses Dynamic DNS to expose services access, but only supports HTTP now.  If we want to support HTTPS, we need to introduce Let's Encrypt.
 
 ## Features To Be Added
