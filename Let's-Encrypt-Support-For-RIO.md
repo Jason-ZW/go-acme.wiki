@@ -37,6 +37,12 @@ In order to solve this problem, we need to change the source code of CoreDNS. Fo
 We prefer to use the ACME `v2` protocol because the `v2` protocol adds support for wildcard certificates.
 `https://godoc.org/golang.org/x/crypto/acme` support for the ACME `v2` protocol is on processing, so we need to use `HTTP-Request` instead.
 
+### Issue Certificates Steps
+Coming soon... 
+
+### Renew Certificates Steps
+Coming soon... 
+
 ## Reference Docs
 - [Golang crypto acme client](https://godoc.org/golang.org/x/crypto/acme)
 - [IETF acme protocol](https://tools.ietf.org/html/draft-ietf-acme-acme-13)
