@@ -6,7 +6,7 @@
 - `RIO` need add acme client to support `ACME protocol` which can communicate with `Let's Encrypt` server.
 
 ## Dynamic DNS’s Design
-In order to add support for `DNS challenges (dns-01)`, `Dynamic DNS` require providing a specific domain or wildcard domain txt record such as `(api.lytall.com ----> _acme-challenge.api.lytall.com   *.lytall.com ----> _acme-challenge.lytall.com)`. The txt record also needs to be managed through `Dynamic DNS API` such like (get, create, update, delete, renew).
+In order to add support for `DNS challenges (dns-01)`, `Dynamic DNS` require providing a specific domain or wildcard domain txt record such as `_acme-challenge.<domain or subdomain>`. The txt record also needs to be managed through `Dynamic DNS API` such like (get, create, update, delete, renew).
 
 |   Operation   |    URL     | Method/JSON Payload |
 | ------------- |  --------  | ------------------- |
