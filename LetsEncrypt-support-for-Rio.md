@@ -1,6 +1,5 @@
-# Dynamic DNS TLS Support for RIO
-To enable TLS support on Dynamic DNS for RIO, we need to get a certificate (a type of file) from a Certificate Authority (CA). `Let's Encrypt` is a CA which using `ACME protocol` to control the Domain Certificates.
-So `Dynamic DNS` & `RIO` need additional support for the `Let's Encrypt`.
+# LetsEncrypt support for RIO
+RIO uses Dynamic DNS to expose services access, but only supports HTTP now.  If we want to support HTTPS, we need to introduce Let's Encrypt.
 
 ## Features To Be Added
 - `Dynamic DNS` need support for `DNS challenges (dns-01)`.
