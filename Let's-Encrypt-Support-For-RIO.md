@@ -34,6 +34,9 @@ In order to solve this problem, we need to change the source code of CoreDNS. Fo
 ```
 
 ## RIO Need Add ACME Client
+We prefer to use the ACME `v2` protocol because the `v2` protocol adds support for wildcard certificates.
+`https://godoc.org/golang.org/x/crypto/acme` support for the ACME `v2` protocol is on processing, so we need to use `HTTP-Request` instead.
+
 The following steps need to be implemented:
 - Register account
   - To communicate with the Let's Encrypt CA's acme server, the client must be registered with a private/public key pair(Account).
