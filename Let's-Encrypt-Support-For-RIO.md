@@ -3,7 +3,7 @@ RIO uses Dynamic DNS to expose services access, but only supports HTTP now.  If 
 
 ## Features To Be Added
 - `Dynamic DNS` need support for `DNS challenges (dns-01)`.
-- `RIO` need support `ACME protocol` to communicate with `Let's Encrypt` server.
+- `RIO` need add acme client to support `ACME protocol` which can communicate with `Let's Encrypt` server.
 
 ## Dynamic DNS’s Design
 In order to add support for `DNS challenges (dns-01)`, `Dynamic DNS` require providing a DNS TXT Record at a given path on your domain, such like (_acme-challenge.&lt;domain&gt;). The TXT Record also need to be managed through `Dynamic DNS API` such like (get, create, update, delete, renew).
@@ -33,7 +33,7 @@ In order to solve this problem, we need to change the source code of CoreDNS. Fo
 /rdns/cloud/rancher/lb/zhibo/x1/_acme-challenge ----> /rdns/_txt/cloud/rancher/lb/zhibo/x1/_acme-challenge
 ```
 
-## Support ACME Protocol
+## RIO Need Add ACME Client
 The following steps need to be implemented:
 - Register account
   - To communicate with the Let's Encrypt CA's acme server, the client must be registered with a private/public key pair(Account).
