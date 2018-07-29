@@ -8,13 +8,14 @@
 ## Dynamic DNS’s Design
 In order to add support for `DNS challenges (dns-01)`, `Dynamic DNS` needs to support two cases, the specific domain, and the wildcard domain:
 ```
-# the specific domain. for example: x1.kahsdx.lb.rancher.cloud
-# TXT record _acme-challenge.x1.kahsdx.lb.rancher.cloud
-# It can only support the certificate for this specific domain.
+# The specific domain. For example: x1.kahsdx.lb.rancher.cloud
+# It can only support the certificate for this specific domain
+$ _acme-challenge.x1.kahsdx.lb.rancher.cloud
 
-# the wildcard domain. for example: *.kahsdx.lb.rancher.cloud
-# TXT record _acme-challenge.kahsdx.lb.rancher.cloud
-# It can support certificates for all subdomains, like x1.kahsdx.lb.rancher.cloud, x2.kahsdx.lb.rancher.cloud, and so on.
+
+# The wildcard domain. For example: *.kahsdx.lb.rancher.cloud
+# It can support certificates for all subdomains, like x1.kahsdx.lb.rancher.cloud, x2.kahsdx.lb.rancher.cloud, and so on
+$ _acme-challenge.kahsdx.lb.rancher.cloud
 ```
 
 The txt record also needs to be managed through `Dynamic DNS API` such like (get, create, update, delete, renew).
