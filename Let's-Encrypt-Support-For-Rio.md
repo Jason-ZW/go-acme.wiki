@@ -54,7 +54,7 @@ We prefer to use the ACME `v2` protocol because the `v2` protocol adds support f
 -  step2. re-execute applying certificates steps
 
 ## Reference Graph
-
+![reference graph](https://github.com/Jason-ZW/go-acme/blob/master/doc/graph.jpg)
 
 ## Reference Docs
 - [Golang crypto acme client](https://godoc.org/golang.org/x/crypto/acme)
