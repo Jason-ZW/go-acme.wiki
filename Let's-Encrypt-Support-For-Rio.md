@@ -51,6 +51,30 @@ We prefer to use the ACME `v2` protocol because the `v2` protocol adds support f
 
 ### Applying For Certificate Issuance Steps
 
+```
+directory
+                                      |
+                                      +--> newNonce
+                                      |
+          +----------+----------+-----+-----+------------+
+          |          |          |           |            |
+          |          |          |           |            |
+          V          V          V           V            V
+     newAccount   newAuthz   newOrder   revokeCert   keyChange
+          |          |          |
+          |          |          |
+          V          |          V
+       account       |        order --+--> finalize
+                     |          |     |
+                     |          |     +--> cert
+                     |          V
+                     +---> authorization
+                               | ^
+                               | | "up"
+                               V |
+                             challenge
+```
+
 - step1. register letsencrypt's account for Rio server
   - if there is no update or revoke operation, only need to do it once
 - step2. create letsencrypt's acme order for domains
