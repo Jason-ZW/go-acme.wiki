@@ -6,7 +6,7 @@
 - `Rio` need add acme client to support `ACME protocol` which can communicate with `Let's Encrypt` server.
 
 ## Dynamic DNS’s Design
-In order to add support for `DNS challenges (dns-01)`, `Dynamic DNS` needs to support two cases, the specific domain, and the wildcard domain:
+In order to add support for `DNS challenges (dns-01)`, `Dynamic DNS` needs to support two cases, the specific domain such as(xxxx.lb.rancher.cloud), and the wildcard domain such as(*.lb.rancher.cloud):
 ```
 # The specific domain. For example: x1.kahsdx.lb.rancher.cloud
 # It can only support the certificate for this specific domain
@@ -63,7 +63,7 @@ We prefer to use the ACME `v2` protocol because the `v2` protocol adds support f
 ### Renew Certificates Steps
 
 -  step1. verify the domain certificate whether expire or not
--  step2. re-execute applying certificates steps
+-  step2. re-execute applying certificates steps except register letsencrypt's account
 
 ## Reference Graph
 ![reference graph](https://github.com/Jason-ZW/go-acme/blob/master/doc/graph.jpg)
