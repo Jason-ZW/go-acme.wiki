@@ -1,6 +1,15 @@
 # Let's Encrypt Support For Rio
 `Rio` uses `Dynamic DNS` to expose services access, but only supports HTTP now.  If we want to support HTTPS, we need to introduce Let's Encrypt.
 
+## Terminology
+|   Term   |    Definition    |
+|----------|------------------|
+|   ACME Protocol   |Automatic Certificate Management Environment Protocol|
+|   ACME Account|An ACME account resource represents a set of metadata associated with an account|
+|   ACME Order  |An ACME order object represents a client's request for a certificate and is used to track the progress of that order through to issuance|
+|   ACME Authorization |An ACME authorization object represents a server's authorization for an account to represent an identifier|
+|   ACME Challenge | An ACME challenge object represents a server's offer to validate a client's possession of an identifier in a specific way|
+
 ## Features To Be Added
 - `Dynamic DNS` need support for `DNS challenges (dns-01)`.
 - `Rio` need add acme client to support `ACME protocol` which can communicate with `Let's Encrypt` server.
