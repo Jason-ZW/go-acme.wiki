@@ -36,7 +36,7 @@ The txt record also needs to be managed through `Dynamic DNS API` such like (get
 | Update Domain TXT Record | /v1/domain/&lt;FQDN&gt;/txt | PUT <br> <br>[Header] Token: Bearer XXX <br> <br> Payload: {"text": "xxxxxxxxxxxxxxx"} <br> <br> Returns {"status":200,"msg":"","data":{"fqdn":"_acme-challenge.aa.lb.rancher.cloud","text":"xxxxxxxxxxxxxxx","expiration":"2018-04-30T01:03:40.870506511Z"}} |
 | Delete Domain TXT Record | /v1/domain/&lt;FQDN&gt;/txt |DELETE <br> <br>[Header] Token: Bearer XXX|
 
-The domain `TXT` record is guaranteed to be consistent with the 'A/AAAA' record TTL
+The lifecycle of the `TXT` associated to the `FQDN`
 
 This token is generated from the `POST /v1/domain` (Create Domain Operation)
 
