@@ -86,7 +86,7 @@ directory
 ```
 
 - step1. register letsencrypt's account for Rio server
-  - if there is no revoke operation, only need to do it once
+  - if there is no revoke account operation, only need to do it once
 - step2. create letsencrypt's acme order for domains
   - one or wildcard domain can be pass to the create request
 - step3. authorization and challenge domains
