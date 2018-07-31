@@ -86,7 +86,7 @@ directory
 
 ### Renew Certificates Steps
 
--  step1. verify the domain certificate whether expire or not(By default, the server will generate a 90 days certificate for us, and it is officially recommended to renew it within 60 days)
+-  step1. verify the domain certificate whether expire or not (By default, the server will generate a 90 days certificate for us, and it is officially recommended to renew it within 60 days)
 -  step2. re-execute applying certificates steps except register letsencrypt's account
 
 ## Reference Graph
