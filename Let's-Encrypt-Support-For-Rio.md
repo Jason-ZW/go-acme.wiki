@@ -86,6 +86,7 @@ directory
 ```
 - step1. generate an account key pair, the key is used to register with a CA and sign requests.
   - only need to do it once
+  - key pair will be stored at the secure path
   - `ssh-keygen -t rsa -b 4096 -C "<your email>" -f letsencrypt -N ''`
 - step2. register letsencrypt's account for Rio server
   - if there is no revoke account operation, only need to do it once
