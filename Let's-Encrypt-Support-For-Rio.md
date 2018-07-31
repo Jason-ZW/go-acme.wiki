@@ -84,15 +84,17 @@ directory
                                V |
                              challenge
 ```
-
-- step1. register letsencrypt's account for Rio server
+- step1. generate an account key pair, the key is used to register with a CA and sign requests.
+  - only need to do it once
+  - `ssh-keygen -t rsa -b 4096 -C "<your email>" -f letsencrypt -N ''`
+- step2. register letsencrypt's account for Rio server
   - if there is no revoke account operation, only need to do it once
-- step2. create letsencrypt's acme order for domains
+- step3. create letsencrypt's acme order for domains
   - one or wildcard domain can be pass to the create request
-- step3. authorization and challenge domains
-- step4. finalize letsencrypt's acme order
+- step4. authorization and challenge domains
+- step5. finalize letsencrypt's acme order
   - this will return a valid letsencrypt's certificate
-- step5. revoke authorization
+- step6. revoke authorization
 
 ### Renew Certificates Steps
 
