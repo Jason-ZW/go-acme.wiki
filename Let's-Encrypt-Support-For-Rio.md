@@ -52,7 +52,7 @@ Error:  104: Not a directory (/rdns/cloud/rancher/lb/zhibo/x1) [18]
 ```
 In order to solve this problem, we need to change the source code of `CoreDNS`. For the DNS challenge request, we will convert the domain name into another format to avoid the above problem. Such as:
 ```
-/rdns/cloud/rancher/lb/zhibo/x1/_acme-challenge ----> /rdns/_txt/cloud/rancher/lb/zhibo/x1/_acme-challenge
+/rdns/cloud/rancher/lb/zhibo/x1/_acme-challenge ----> /rdns/_txt/_acme-challenge/x1/zhibo/lb/rancher/cloud
 ```
 
 ## ACME Client In Rio
