@@ -17,13 +17,15 @@
 ## Dynamic DNS’s Design
 In order to add support for `DNS challenges (dns-01)`, `Dynamic DNS` needs to support two cases, the specific domain such as `(xxxx.lb.rancher.cloud)`, and the wildcard domain such as `(*.lb.rancher.cloud)`:
 ```
-# The specific domain. For example: x1.kahsdx.lb.rancher.cloud
+# The specific domain which needs a request to `Let's Encrypt ACME Server`. For example: x1.kahsdx.lb.rancher.cloud
 # It can only support the certificate for this specific domain
+// this acme challenge text record needs to be added to rdns-server
 $ _acme-challenge.x1.kahsdx.lb.rancher.cloud
 
 
-# The wildcard domain. For example: *.kahsdx.lb.rancher.cloud
+# The wildcard domain which needs a request to `Let's Encrypt ACME Server`. For example: *.kahsdx.lb.rancher.cloud
 # It can support certificates for all subdomains, like x1.kahsdx.lb.rancher.cloud, x2.kahsdx.lb.rancher.cloud, and so on
+// this acme challenge text record needed to be add on rdns-server
 $ _acme-challenge.kahsdx.lb.rancher.cloud
 ```
 
